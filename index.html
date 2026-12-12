@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernando Martínez Rodríguez · Data Analyst Junior</title>
+<meta name="description" content="Fernando Martínez Rodríguez, Data Analyst Junior en Alcalá de Henares (Madrid). Python, SQL, Power BI, PySpark y Machine Learning. Proyectos, experiencia y CV.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --marino: #0b1526;
+    --tinta: #0f172a;
+    --texto: #334155;
+    --gris: #64748b;
+    --linea: #e2e8f0;
+    --fondo: #f8fafc;
+    --azul: #2563eb;
+    --azul-suave: #dbeafe;
+    --verde: #059669;
+    --verde-suave: #d1fae5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body { font-family: "Inter", system-ui, sans-serif; color: var(--texto); background: #fff; line-height: 1.65; font-size: 16.5px; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .caja { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+  svg.i { width: 18px; height: 18px; flex-shrink: 0; }
+  svg.l { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Menú ---------- */
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s, box-shadow .3s; }
+  nav .caja { display: flex; justify-content: space-between; align-items: center; height: 66px; }
+  nav .marca { font-weight: 700; color: #fff; transition: color .3s; }
+  nav .der { display: flex; align-items: center; gap: 6px; }
+  nav ul { display: flex; gap: 2px; list-style: none; }
+  nav ul a { display: block; padding: 7px 13px; border-radius: 8px; font-size: .9rem; font-weight: 500; color: rgba(255,255,255,.75); transition: color .2s, background .2s; }
+  nav ul a:hover { color: #fff; background: rgba(255,255,255,.08); }
+  nav .cv { margin-left: 10px; padding: 8px 15px; border-radius: 8px; font-size: .88rem; font-weight: 600; background: #fff; color: var(--tinta); transition: background .2s, color .2s; }
+  nav.fijo { background: rgba(255,255,255,.94); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--linea); }
+  nav.fijo .marca { color: var(--tinta); }
+  nav.fijo ul a { color: var(--gris); }
+  nav.fijo ul a:hover { color: var(--tinta); background: var(--fondo); }
+  nav.fijo ul a.activo { color: var(--azul); background: var(--azul-suave); }
+  nav.fijo .cv { background: var(--azul); color: #fff; }
+
+  /* ---------- Portada ---------- */
+  .portada { position: relative; overflow: hidden; background: var(--marino); color: #fff; padding: 150px 0 0; }
+  .portada::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); }
+  .halo { position: absolute; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(37,99,235,.32), transparent 65%); top: -200px; right: -120px; animation: flotar 16s ease-in-out infinite alternate; pointer-events: none; }
+  @keyframes flotar { to { transform: translate(-160px, 100px); } }
+  .portada .caja { position: relative; }
+  .cabecera { display: flex; align-items: center; gap: 26px; }
+  .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: center 22%; border: 2px solid rgba(255,255,255,.25); flex-shrink: 0; }
+  h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -1.5px; }
+  .rol { font-size: clamp(1.1rem, 2.2vw, 1.4rem); color: #93c5fd; font-weight: 600; margin-top: 8px; }
+  .intro { max-width: 700px; color: rgba(255,255,255,.75); margin-top: 28px; font-size: 1.08rem; }
+  .datos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .dato { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; color: rgba(255,255,255,.85); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); padding: 6px 14px; border-radius: 30px; }
+  .dato .pulso { width: 8px; height: 8px; border-radius: 50%; background: #34d399; animation: latido 2s infinite; }
+  @keyframes latido { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(52,211,153,0); } }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 9px; padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: .95rem; transition: transform .2s, background .2s, border-color .2s, box-shadow .2s; }
+  .btn.primario { background: var(--azul); color: #fff; box-shadow: 0 8px 24px rgba(37,99,235,.35); }
+  .btn.primario:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(37,99,235,.5); }
+  .btn.borde { border: 1px solid rgba(255,255,255,.22); color: #fff; }
+  .btn.borde:hover { border-color: #fff; transform: translateY(-2px); }
+  .stack { margin-top: 38px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .stack .tit { font-size: .75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.5); margin-right: 6px; }
+  .stack span:not(.tit) { font-size: .85rem; font-weight: 600; padding: 5px 12px; border-radius: 6px; background: rgba(147,197,253,.12); color: #bfdbfe; border: 1px solid rgba(147,197,253,.2); }
+
+  .cifras { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 64px; border-top: 1px solid rgba(255,255,255,.1); }
+  .cifra { padding: 28px 24px 34px 0; }
+  .cifra + .cifra { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.1); }
+  .cifra .num { font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; line-height: 1; }
+  .cifra .num small { font-size: 1.05rem; font-weight: 600; color: rgba(255,255,255,.6); margin-left: 4px; }
+  .cifra p { font-size: .88rem; color: rgba(255,255,255,.6); margin-top: 10px; }
+
+  /* ---------- Secciones ---------- */
+  section { padding: 100px 0; }
+  section.gris { background: var(--fondo); }
+  .encabezado { margin-bottom: 46px; max-width: 680px; }
+  .antetitulo { font-size: .78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--azul); }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 800; color: var(--tinta); letter-spacing: -1px; line-height: 1.12; margin-top: 10px; }
+  .encabezado p { color: var(--gris); margin-top: 12px; }
+
+  .js .revela { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .revela.visto { opacity: 1; transform: none; }
+
+  /* ---------- Proyectos ---------- */
+  .chip { display: inline-block; font-size: .75rem; font-weight: 600; color: var(--azul); background: var(--azul-suave); padding: 4px 12px; border-radius: 20px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tags span { font-size: .78rem; font-weight: 500; color: var(--texto); border: 1px solid var(--linea); padding: 3px 10px; border-radius: 6px; background: #fff; }
+  .enlace { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--azul); font-size: .95rem; }
+  .enlace .fl { transition: transform .2s; }
+  .enlace:hover .fl, .proy:hover .enlace .fl { transform: translateX(5px); }
+
+  .pasos { display: grid; gap: 14px; margin: 18px 0 20px; }
+  .paso { display: grid; grid-template-columns: 96px 1fr; gap: 14px; font-size: .95rem; }
+  .paso b { font-size: .72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gris); padding-top: 3px; }
+  .paso.res b { color: var(--verde); }
+  .paso.res div { color: var(--tinta); font-weight: 600; }
+
+  .destacado { display: grid; grid-template-columns: 1.2fr 1fr; border: 1px solid var(--linea); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px -28px rgba(15,23,42,.25); }
+  .destacado .txt { padding: 40px; }
+  .destacado h3 { font-size: 1.6rem; color: var(--tinta); letter-spacing: -.5px; line-height: 1.2; margin: 14px 0 4px; }
+  .destacado .graf { background: var(--marino); color: #fff; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+  .graf h4 { font-size: .76rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 28px; }
+  .barra { margin-bottom: 24px; }
+  .barra .et { display: flex; justify-content: space-between; font-size: .92rem; margin-bottom: 8px; }
+  .pista { height: 14px; border-radius: 7px; background: rgba(255,255,255,.08); overflow: hidden; position: relative; }
+  .relleno { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 7px; transition: width 1.6s cubic-bezier(.2,.7,.2,1); }
+  .relleno.antes { background: #64748b; }
+  .relleno.margen { background: repeating-linear-gradient(45deg, #475569 0 5px, #64748b 5px 10px); }
+  .relleno.ahora { background: linear-gradient(90deg, #34d399, #6ee7b7); }
+  .graf .nota { font-size: .8rem; color: rgba(255,255,255,.5); }
+  .graf .ahorro { margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1); display: flex; align-items: baseline; gap: 10px; color: rgba(255,255,255,.75); }
+  .graf .ahorro b { color: #6ee7b7; font-size: 1.8rem; font-weight: 800; letter-spacing: -.5px; }
+
+  .rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
+  .proy { position: relative; display: flex; flex-direction: column; padding: 32px; border: 1px solid var(--linea); border-radius: 16px; background: #fff; transition: transform .3s, box-shadow .3s, border-color .3s; overflow: hidden; }
+  .proy::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: var(--azul); transition: width .45s; }
+  .proy:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -24px rgba(15,23,42,.28); border-color: #cbd5e1; }
+  .proy:hover::after { width: 100%; }
+  .proy .origen { font-size: .8rem; color: var(--gris); font-weight: 500; }
+  .proy h3 { font-size: 1.22rem; color: var(--tinta); letter-spacing: -.3px; line-height: 1.3; margin-top: 6px; }
+  .proy .pasos { flex: 1; }
+  .proy .pie-p { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+
+  /* ---------- Experiencia ---------- */
+  .gantt { border: 1px solid var(--linea); border-radius: 16px; background: #fff; padding: 30px 34px 22px; }
+  .g-fila { display: grid; grid-template-columns: 290px 1fr; gap: 24px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--linea); }
+  .g-puesto { font-weight: 600; color: var(--tinta); line-height: 1.35; }
+  .g-puesto span { display: block; font-weight: 400; font-size: .85rem; color: var(--gris); margin-top: 2px; }
+  .g-pista { position: relative; height: 12px; background: var(--fondo); border-radius: 6px; }
+  .g-barra { position: absolute; top: 0; bottom: 0; width: 0; background: #94a3b8; border-radius: 6px; transition: width 1.4s cubic-bezier(.2,.7,.2,1); }
+  .g-barra.hoy { background: var(--azul); }
+  .g-eje { display: grid; grid-template-columns: 290px 1fr; gap: 24px; margin-top: 12px; }
+  .g-marcas { position: relative; height: 18px; font-size: .75rem; color: var(--gris); }
+  .g-marcas span { position: absolute; transform: translateX(-50%); }
+  .tareas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 24px; }
+  .tarea { padding: 22px; border-radius: 12px; background: #fff; border: 1px solid var(--linea); font-size: .92rem; transition: border-color .3s, transform .3s; }
+  .tarea:hover { border-color: #94a3b8; transform: translateY(-3px); }
+  .tarea b { display: block; color: var(--tinta); }
+  .tarea .fechas { font-size: .78rem; color: var(--gris); display: block; margin: 2px 0 8px; }
+
+  /* ---------- Habilidades ---------- */
+  .habs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .hab { padding: 26px; border-radius: 16px; border: 1px solid var(--linea); background: #fff; transition: transform .3s, box-shadow .3s; }
+  .hab:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(15,23,42,.3); }
+  .hab .ico { width: 42px; height: 42px; border-radius: 10px; background: var(--azul-suave); color: var(--azul); display: grid; place-items: center; margin-bottom: 14px; }
+  .hab .ico svg { width: 22px; height: 22px; }
+  .hab h3 { font-size: 1.02rem; color: var(--tinta); margin-bottom: 12px; }
+  .nivel { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 24px; font-size: .9rem; color: var(--gris); }
+  .nivel span { display: inline-flex; align-items: center; gap: 8px; }
+  .nivel i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* ---------- Formación ---------- */
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .form h3 { font-size: .78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gris); margin-bottom: 8px; }
+  .it { display: grid; grid-template-columns: 14px 1fr; gap: 16px; padding: 17px 0; border-bottom: 1px solid var(--linea); }
+  .it::before { content: ""; width: 10px; height: 10px; margin-top: 8px; border-radius: 50%; border: 2px solid var(--azul); }
+  .it b { display: block; color: var(--tinta); font-weight: 600; }
+  .it span { font-size: .9rem; color: var(--gris); }
+
+  /* ---------- Contacto ---------- */
+  footer { background: var(--marino); color: #fff; padding: 100px 0 40px; position: relative; overflow: hidden; }
+  footer .halo { top: auto; bottom: -320px; left: -200px; right: auto; }
+  footer h2 { color: #fff; font-size: clamp(2rem, 5vw, 3.2rem); max-width: 720px; }
+  footer p.sub { color: rgba(255,255,255,.65); margin-top: 14px; max-width: 560px; }
+  footer .pie { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 80px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); font-size: .85rem; color: rgba(255,255,255,.45); }
+
+  @media (max-width: 960px) {
+    nav ul { display: none; }
+    .portada { padding-top: 115px; }
+    .cifras { grid-template-columns: 1fr 1fr; }
+    .cifra:nth-child(3) { padding-left: 0; border-left: 0; }
+    .cifra:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.1); }
+    .destacado, .rejilla, .form { grid-template-columns: 1fr; }
+    .destacado .txt, .destacado .graf, .proy { padding: 28px; }
+    .g-fila, .g-eje { grid-template-columns: 1fr; gap: 8px; }
+    .g-eje > div:first-child { display: none; }
+    .tareas { grid-template-columns: 1fr 1fr; }
+    .habs { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .cabecera { flex-direction: column; align-items: flex-start; gap: 18px; }
+    .avatar { width: 78px; height: 78px; }
+    .tareas, .habs { grid-template-columns: 1fr; }
+    .paso { grid-template-columns: 1fr; gap: 2px; }
+    .caja { padding: 0 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .revela { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="menu">
+  <div class="caja">
+    <a class="marca" href="#inicio">Fernando Martínez</a>
+    <div class="der">
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <a class="cv" href="CV-Fernando-Martinez-Data-Analyst.pdf" download>Descargar CV</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= PORTADA ================= -->
+<header class="portada" id="inicio">
+  <div class="halo"></div>
+  <div class="caja">
+    <div class="cabecera revela">
+      <div>
+        <h1>Fernando Martínez Rodríguez</h1>
+        <p class="rol">Data Analyst Junior · Machine Learning · IA</p>
+      </div>
+    </div>
+
+    <p class="intro revela">Dos másteres finalizados (Data Science, Big Data y Data Analytics; Inteligencia Artificial) y proyectos propios con Python, SQL, Power BI, PySpark y Machine Learning. Vengo de una larga trayectoria laboral trabajando con información, procesos, KPIs y Excel a diario, y ya he automatizado un proceso real en mi empresa.</p>
+
+    <div class="datos revela">
+      <span class="dato"><span class="pulso"></span>Busco mi primera oportunidad en datos</span>
+      <span class="dato"><svg class="i l" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Alcalá de Henares (Madrid)</span>
+      <span class="dato"><svg class="i l" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Español nativo · Inglés intermedio</span>
+    </div>
+
+    <div class="botones revela">
+      <a class="btn primario" href="CV-Fernando-Martinez-Data-Analyst.pdf" download>
+        <svg class="i l" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar CV (PDF)</a>
+      <a class="btn borde" href="mailto:fernandito.martinez85@gmail.com">
+        <svg class="i l" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
+      <a class="btn borde" href="https://www.linkedin.com/in/fernando-martinez-74110617a" target="_blank" rel="noopener">
+        <svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+      <a class="btn borde" href="https://github.com/fernanditomartinez85" target="_blank" rel="noopener">
+        <svg class="i" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    </div>
+
+    <div class="stack revela">
+      <span class="tit">Stack</span>
+      <span>Python</span><span>SQL</span><span>Pandas</span><span>Power BI</span><span>PySpark</span><span>Scikit-Learn</span><span>MongoDB</span><span>Git</span>
+    </div>
+
+    <div class="cifras revela">
+      <div class="cifra"><div class="num"><span class="cuenta" data-fin="2">2</span></div><p>másteres finalizados en datos e IA</p></div>
+      <div class="cifra"><div class="num"><span class="cuenta" data-fin="5">5</span></div><p>proyectos con el código publicado en GitHub</p></div>
+      <div class="cifra"><div class="num"><span class="cuenta" data-fin="18">18</span>–<span class="cuenta" data-fin="26">26</span><small>h/año</small></div><p>ahorradas con mi automatización en la empresa</p></div>
+      <div class="cifra"><div class="num"><span class="cuenta" data-fin="30">30</span></div><p>personas coordinadas en mi etapa como coordinador de equipo</p></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= PROYECTOS ================= -->
+<section id="proyectos">
+  <div class="caja">
+    <div class="encabezado revela">
+      <span class="antetitulo">Proyectos</span>
+      <h2>Problema, solución y resultado</h2>
+      <p>Un proyecto real en mi trabajo actual y las prácticas finales de los dos másteres. Cada uno enlaza a su código.</p>
+    </div>
+
+    <article class="destacado revela">
+      <div class="txt">
+        <span class="chip">En uso en mi puesto actual · desarrollado con IA</span>
+        <h3>Automatización de la facturación de albaranes</h3>
+        <div class="pasos">
+          <div class="paso"><b>Problema</b><div>Preparar a mano la facturación de los albaranes de tres proveedores llevaba 45-70 minutos cada quincena y daba pie a errores.</div></div>
+          <div class="paso"><b>Solución</b><div>Herramienta web que lee los Excel, asigna el centro de coste y genera el TXT de facturación validado. También revisa los albaranes escaneados contra el CRM con OCR en el navegador.</div></div>
+          <div class="paso res"><b>Resultado</b><div>Unos 5 minutos por quincena y sin errores manuales.</div></div>
+        </div>
+        <div class="tags" style="margin-bottom:22px"><span>JavaScript</span><span>HTML</span><span>OCR</span><span>Excel</span></div>
+        <a class="enlace" href="https://github.com/fernanditomartinez85/generador-txt-albaranes" target="_blank" rel="noopener">Ver código <span class="fl">→</span></a>
+      </div>
+      <div class="graf">
+        <h4>Minutos por quincena</h4>
+        <div class="barra">
+          <div class="et">Antes, a mano <b>45–70 min</b></div>
+          <div class="pista"><div class="relleno margen" data-ancho="100"></div><div class="relleno antes" data-ancho="64.3"></div></div>
+        </div>
+        <div class="barra">
+          <div class="et">Con la herramienta <b>~5 min</b></div>
+          <div class="pista"><div class="relleno ahora" data-ancho="7.1"></div></div>
+        </div>
+        <p class="nota">La parte rayada es el margen entre 45 y 70 minutos.</p>
+        <p class="ahorro"><b>18–26 h</b> ahorradas al año</p>
+      </div>
+    </article>
+
+    <div class="rejilla">
+      <a class="proy revela" href="https://github.com/fernanditomartinez85/EDA-ACCIDENTALIDAD-MADRID" target="_blank" rel="noopener">
+        <span class="origen">Máster en Data Science · práctica final</span>
+        <h3>Accidentalidad en Madrid con datos abiertos</h3>
+        <div class="pasos">
+          <div class="paso"><b>Reto</b><div>Datos abiertos del Ayuntamiento incompletos y desbalanceados: 2.053 duplicados y casi la mitad sin gravedad.</div></div>
+          <div class="paso"><b>Solución</b><div>Limpieza, análisis exploratorio y un modelo de clasificación reutilizable.</div></div>
+          <div class="paso res"><b>Resultado</b><div>Detecté que un 97 % de acierto era engañoso.</div></div>
+        </div>
+        <div class="pie-p"><div class="tags"><span>Python</span><span>Pandas</span><span>Seaborn</span><span>EDA</span></div><span class="enlace">Ver código <span class="fl">→</span></span></div>
+      </a>
+      <a class="proy revela" href="https://github.com/fernanditomartinez85/INSURANCE" target="_blank" rel="noopener">
+        <span class="origen">Máster en Data Science · práctica final</span>
+        <h3>Predicción de costes de un seguro médico</h3>
+        <div class="pasos">
+          <div class="paso"><b>Reto</b><div>Predecir el coste de un seguro médico con herramientas de Big Data.</div></div>
+          <div class="paso"><b>Solución</b><div>Análisis con PySpark, pipeline de Spark ML, validación cruzada y ajuste de parámetros.</div></div>
+          <div class="paso res"><b>Resultado</b><div>Random Forest: error medio de 4.330 a 3.036 frente a la regresión lineal.</div></div>
+        </div>
+        <div class="pie-p"><div class="tags"><span>PySpark</span><span>Spark ML</span><span>Random Forest</span></div><span class="enlace">Ver código <span class="fl">→</span></span></div>
+      </a>
+      <a class="proy revela" href="https://github.com/fernanditomartinez85/PRACTICA-FINAL-IA" target="_blank" rel="noopener">
+        <span class="origen">Máster en Inteligencia Artificial · práctica final</span>
+        <h3>Vídeos en tendencia de YouTube</h3>
+        <div class="pasos">
+          <div class="paso"><b>Reto</b><div>Datos de 10 países, con técnicas que no cabían en memoria.</div></div>
+          <div class="paso"><b>Solución</b><div>Unión de los datos y muestras justificadas para las técnicas más pesadas.</div></div>
+          <div class="paso res"><b>Resultado</b><div>Cuatro modelos: clasificación, regresión, clustering y un recomendador con NLP.</div></div>
+        </div>
+        <div class="pie-p"><div class="tags"><span>Scikit-Learn</span><span>NLP (TF-IDF)</span><span>PCA</span></div><span class="enlace">Ver código <span class="fl">→</span></span></div>
+      </a>
+      <a class="proy revela" href="https://github.com/fernanditomartinez85/nfl-big-data-bowl-2027" target="_blank" rel="noopener">
+        <span class="origen">Competición de Kaggle</span>
+        <h3>NFL Big Data Bowl 2027</h3>
+        <div class="pasos">
+          <div class="paso"><b>Pregunta</b><div>¿Anticipan los datos de seguimiento del Combine el rendimiento en la liga regular?</div></div>
+          <div class="paso"><b>Entrega</b><div>Notebook y memoria para la competición.</div></div>
+        </div>
+        <div class="pie-p"><div class="tags"><span>Python</span><span>Kaggle</span></div><span class="enlace">Ver código <span class="fl">→</span></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCIA ================= -->
+<section id="experiencia" class="gris">
+  <div class="caja">
+    <div class="encabezado revela">
+      <span class="antetitulo">Experiencia</span>
+      <h2>Desde 2006 trabajando con información, procesos y equipos</h2>
+      <p>Coordinación de un equipo de 30 personas, gestión de mi propio negocio y, desde 2020, administración.</p>
+    </div>
+    <div class="gantt revela">
+      <!-- Escala de 2006 a 2027: posición = (fecha - 2006) / 21 -->
+      <div class="g-fila"><div class="g-puesto">Administrativo y Atención al Cliente<span>AUSOLAN · 10/2024 – actualidad</span></div><div class="g-pista"><div class="g-barra hoy" style="left:89.3%" data-ancho="10.7"></div></div></div>
+      <div class="g-fila"><div class="g-puesto">Auxiliar Administrativo<span>TADATIC SL · 03/2020 – 10/2024</span></div><div class="g-pista"><div class="g-barra" style="left:67.5%" data-ancho="21.8"></div></div></div>
+      <div class="g-fila"><div class="g-puesto">Gestor de Servicio Público<span>Autónomo · 12/2014 – 03/2020</span></div><div class="g-pista"><div class="g-barra" style="left:42.5%" data-ancho="25.0"></div></div></div>
+      <div class="g-fila"><div class="g-puesto">Coordinador de Equipo<span>UNITONO · 07/2006 – 04/2014</span></div><div class="g-pista"><div class="g-barra" style="left:2.4%" data-ancho="36.9"></div></div></div>
+      <div class="g-eje"><div></div><div class="g-marcas"><span style="left:0%">2006</span><span style="left:19%">2010</span><span style="left:38.1%">2014</span><span style="left:57.1%">2018</span><span style="left:76.2%">2022</span><span style="left:95.2%">2026</span></div></div>
+    </div>
+    <div class="tareas">
+      <div class="tarea revela"><b>AUSOLAN</b><span class="fechas">10/2024 – actualidad</span>Emisión, registro y control de facturas; verificación de albaranes, conciliación de información y ciclo de pedidos.</div>
+      <div class="tarea revela"><b>TADATIC SL</b><span class="fechas">03/2020 – 10/2024</span>Gestión de la base de datos de personal, altas y bajas, onboarding e incidencias.</div>
+      <div class="tarea revela"><b>Autónomo</b><span class="fechas">12/2014 – 03/2020</span>Gestión del negocio: personal, calidad del servicio y fiscalidad.</div>
+      <div class="tarea revela"><b>UNITONO</b><span class="fechas">07/2006 – 04/2014</span>Coordinación de 30 personas: análisis de KPIs, planificación y formación.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HABILIDADES ================= -->
+<section id="habilidades">
+  <div class="caja">
+    <div class="encabezado revela">
+      <span class="antetitulo">Habilidades</span>
+      <h2>Habilidades técnicas</h2>
+    </div>
+    <div class="habs">
+      <div class="hab revela"><div class="ico"><svg class="l" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Análisis de datos</h3><div class="tags"><span>Python</span><span>Pandas</span><span>NumPy</span><span>SQL</span><span>Matplotlib</span><span>Seaborn</span></div></div>
+      <div class="hab revela"><div class="ico"><svg class="l" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg></div><h3>Machine Learning e IA</h3><div class="tags"><span>Scikit-Learn</span><span>Regresión</span><span>Clasificación</span><span>Clustering</span><span>Sistemas de recomendación</span><span>Random Forest</span><span>NLP (TF-IDF)</span><span>Deep Learning</span></div></div>
+      <div class="hab revela"><div class="ico"><svg class="l" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>Big Data</h3><div class="tags"><span>PySpark</span><span>Spark ML</span><span>MongoDB</span><span>NoSQL</span></div></div>
+      <div class="hab revela"><div class="ico"><svg class="l" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17v-4M12 17V8M16 17v-6"/></svg></div><h3>BI y visualización</h3><div class="tags"><span>Power BI</span><span>Modelado de datos</span><span>Excel avanzado</span></div></div>
+      <div class="hab revela"><div class="ico"><svg class="l" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div><h3>Herramientas</h3><div class="tags"><span>Git</span><span>GitHub</span><span>Jupyter</span><span>Google Colab</span><span>VS Code</span><span>SAP Business One</span></div></div>
+      <div class="hab revela"><div class="ico"><svg class="l" viewBox="0 0 24 24"><path d="M12 15a4 4 0 100-8 4 4 0 000 8z"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></div><h3>De mi experiencia laboral</h3><div class="tags"><span>KPIs</span><span>Coordinación de equipos</span><span>Facturación</span><span>Conciliación</span><span>Atención al cliente</span></div></div>
+    </div>
+    <p class="nivel revela">Las habilidades de datos son de nivel junior: las he aprendido en los másteres y en proyectos propios. Excel, SAP y la gestión, en el trabajo diario.</p>
+  </div>
+</section>
+
+<!-- ================= FORMACIÓN ================= -->
+<section id="formacion" class="gris">
+  <div class="caja">
+    <div class="encabezado revela">
+      <span class="antetitulo">Formación</span>
+      <h2>Formación y certificaciones</h2>
+    </div>
+    <div class="form">
+      <div class="revela">
+        <h3>Formación académica</h3>
+        <div class="it"><div><b>Máster en Inteligencia Artificial</b><span>Grupo Atrium · finalizado · Deep Learning, NLP y visión artificial (Keras, TensorFlow, PyTorch)</span></div></div>
+        <div class="it"><div><b>Máster en Data Science, Big Data y Data Analytics</b><span>Grupo Atrium · finalizado · Python, PySpark, MongoDB, SQL/NoSQL y Machine Learning</span></div></div>
+        <div class="it"><div><b>Técnico Superior en Administración y Finanzas</b><span>I.E.S. Villablanca · finalizado</span></div></div>
+      </div>
+      <div class="revela">
+        <h3>Cursos y certificaciones</h3>
+        <div class="it"><div><b>Power BI Intermedio: análisis y modelado de datos</b><span>Santander Open Academy · 10/2026</span></div></div>
+        <div class="it"><div><b>Fundamentos de Power BI</b><span>Santander Open Academy · 09/2026</span></div></div>
+        <div class="it"><div><b>Domina la IA con Gemini</b><span>Santander Open Academy · 09/2026</span></div></div>
+        <div class="it"><div><b>AWS Cloud Practitioner Essentials</b><span>AWS · 10/2024</span></div></div>
+        <div class="it"><div><b>Excel Avanzado y SAP Business One</b><span>Udemy · 09/2024</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<footer id="contacto">
+  <div class="halo"></div>
+  <div class="caja" style="position:relative">
+    <span class="antetitulo" style="color:#93c5fd">Contacto</span>
+    <h2 class="revela" style="margin-top:12px">¿Hablamos de tu vacante de datos?</h2>
+    <p class="sub revela">Busco mi primera oportunidad como Data Analyst. Te dejo mi CV completo y mis datos de contacto.</p>
+    <div class="botones revela">
+      <a class="btn primario" href="CV-Fernando-Martinez-Data-Analyst.pdf" download>
+        <svg class="i l" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar CV (PDF)</a>
+      <a class="btn borde" href="mailto:fernandito.martinez85@gmail.com">fernandito.martinez85@gmail.com</a>
+      <a class="btn borde" href="https://www.linkedin.com/in/fernando-martinez-74110617a" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn borde" href="https://github.com/fernanditomartinez85" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="pie"><span>© 2026 Fernando Martínez Rodríguez</span><span>Alcalá de Henares (Madrid)</span></div>
+  </div>
+</footer>
+
+<script>
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Menú: se vuelve blanco al bajar y marca la sección en la que estás
+  const menu = document.getElementById("menu");
+  const enlaces = [...document.querySelectorAll("nav ul a")];
+  const zonas = enlaces.map(a => document.querySelector(a.getAttribute("href")));
+  function alBajar() {
+    menu.classList.toggle("fijo", scrollY > 60);
+    let actual = -1;
+    zonas.forEach((z, i) => { if (z.getBoundingClientRect().top < 140) actual = i; });
+    enlaces.forEach((a, i) => a.classList.toggle("activo", i === actual));
+  }
+  addEventListener("scroll", alBajar, { passive: true });
+  alBajar();
+
+  // Números que cuentan desde 0 hasta su valor real
+  function contar(el) {
+    const fin = +el.dataset.fin, t0 = performance.now(), dur = 1400;
+    (function paso(t) {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(paso);
+    })(t0);
+  }
+
+  // Al aparecer en pantalla: se muestra, cuenta y hace crecer las barras
+  const obs = new IntersectionObserver(entradas => entradas.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.classList.add("visto");
+    if (!quieto) el.querySelectorAll(".cuenta").forEach(contar);
+    el.querySelectorAll("[data-ancho]").forEach((b, i) => setTimeout(() => b.style.width = b.dataset.ancho + "%", 150 * i));
+    obs.unobserve(el);
+  }), { threshold: 0.12 });
+  document.querySelectorAll(".revela").forEach((el, i) => {
+    if (el.closest(".portada")) el.style.transitionDelay = (i * 0.08) + "s";
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
